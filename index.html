@@ -221,7 +221,7 @@ footer{background:#0b1724;color:#bcced7;padding:22px 0;font-size:.85rem}
 </div>
 </section>
 <section id="projects" class="section white">
-<div class="wrap">
+<div class="wrap" id="cyberlab">
 <div class="section-head">
 <h2>CyberLab security portfolio</h2>
 <p>Independent lab demonstrations, modernized graduate case studies and engineering references. Every featured project links to its source documentation.</p>
@@ -250,13 +250,13 @@ footer{background:#0b1724;color:#bcced7;padding:22px 0;font-size:.85rem}
 <p id="results" role="status" hidden>
 </p>
 <div class="cards">
-<article class="card" data-domain="Cloud security">
+<article class="card" id="aws" data-domain="Cloud security">
 <div class="category">Cloud security</div>
 <h3>AWS EC2, IAM &amp; Systems Manager</h3>
 <span class="status">Existing lab evidence</span>
 <p>Least-privilege administration and secure access without relying on direct inbound SSH.</p>
 <p class="tech">AWS · IAM · SSM</p>
-<a href="https://github.com/atabongforcha/cyberlab-security-portfolio/blob/main/07-aws-ec2-iam-ssm-hardening">View case study &rarr;</a>
+<a href="https://github.com/atabongforcha/cyberlab-security-portfolio/blob/main/07-aws-ec2-iam-ssm-hardening" aria-label="View case study: AWS EC2, IAM &amp; Systems Manager">View case study &rarr;</a>
 </article>
 <article class="card" data-domain="Cloud security">
 <div class="category">Cloud security</div>
@@ -264,7 +264,7 @@ footer{background:#0b1724;color:#bcced7;padding:22px 0;font-size:.85rem}
 <span class="status">Existing lab evidence</span>
 <p>CloudTrail events, CloudWatch Logs, metric filters and alert notifications.</p>
 <p class="tech">CloudTrail · CloudWatch · SNS</p>
-<a href="https://github.com/atabongforcha/cyberlab-security-portfolio/blob/main/08-aws-cloudtrail-cloudwatch-alerting">View case study &rarr;</a>
+<a href="https://github.com/atabongforcha/cyberlab-security-portfolio/blob/main/08-aws-cloudtrail-cloudwatch-alerting" aria-label="View case study: AWS detection &amp; monitoring">View case study &rarr;</a>
 </article>
 <article class="card" data-domain="Detection engineering">
 <div class="category">Detection engineering</div>
@@ -272,7 +272,7 @@ footer{background:#0b1724;color:#bcced7;padding:22px 0;font-size:.85rem}
 <span class="status">Documented lab exercise</span>
 <p>Correlate authentication events with Splunk and investigate a scheduled alert in a controlled environment.</p>
 <p class="tech">Splunk · Windows events · MITRE ATT&amp;CK</p>
-<a href="https://github.com/atabongforcha/cyberlab-security-portfolio/blob/main/10-password-spray-detection">View case study &rarr;</a>
+<a href="https://github.com/atabongforcha/cyberlab-security-portfolio/blob/main/10-password-spray-detection" aria-label="View case study: Active Directory password spray detection">View case study &rarr;</a>
 </article>
 <article class="card" data-domain="Detection engineering">
 <div class="category">Detection engineering</div>
@@ -280,7 +280,7 @@ footer{background:#0b1724;color:#bcced7;padding:22px 0;font-size:.85rem}
 <span class="status">Existing lab evidence</span>
 <p>Use Wazuh endpoint monitoring and Windows security telemetry to support triage.</p>
 <p class="tech">Wazuh · Windows · Linux</p>
-<a href="https://github.com/atabongforcha/cyberlab-security-portfolio/blob/main/05-wazuh-siem-endpoint-monitoring">View case study &rarr;</a>
+<a href="https://github.com/atabongforcha/cyberlab-security-portfolio/blob/main/05-wazuh-siem-endpoint-monitoring" aria-label="View case study: Endpoint security monitoring">View case study &rarr;</a>
 </article>
 <article class="card" data-domain="Architecture">
 <div class="category">Architecture</div>
@@ -288,7 +288,7 @@ footer{background:#0b1724;color:#bcced7;padding:22px 0;font-size:.85rem}
 <span class="status">Reference design · live pending</span>
 <p>Model identity trust boundaries, least privilege and security control mappings.</p>
 <p class="tech">Zero Trust · IAM · NIST</p>
-<a href="https://github.com/atabongforcha/cyberlab-security-portfolio/blob/main/umgc-modernized/CST610-P01-zero-trust-iam.md">View case study &rarr;</a>
+<a href="https://github.com/atabongforcha/cyberlab-security-portfolio/blob/main/umgc-modernized/CST610-P01-zero-trust-iam.md" aria-label="View case study: Healthcare Zero Trust IAM">View case study &rarr;</a>
 </article>
 <article class="card" data-domain="DevSecOps">
 <div class="category">DevSecOps</div>
@@ -296,7 +296,7 @@ footer{background:#0b1724;color:#bcced7;padding:22px 0;font-size:.85rem}
 <span class="status">Reference design · live pending</span>
 <p>Design pipeline security gates, automated checks and assurance evidence.</p>
 <p class="tech">CI/CD · SAST/DAST · assurance</p>
-<a href="https://github.com/atabongforcha/cyberlab-security-portfolio/blob/main/umgc-modernized/CST620-P04-secure-cloud-sdlc.md">View case study &rarr;</a>
+<a href="https://github.com/atabongforcha/cyberlab-security-portfolio/blob/main/umgc-modernized/CST620-P04-secure-cloud-sdlc.md" aria-label="View case study: Secure cloud software delivery">View case study &rarr;</a>
 </article>
 <article class="card" data-domain="AI security">
 <div class="category">AI security</div>
@@ -304,7 +304,7 @@ footer{background:#0b1724;color:#bcced7;padding:22px 0;font-size:.85rem}
 <span class="status">Offline-tested reference · live pending</span>
 <p>Review AWS/Azure architecture, policy tests and AI tool-mediated authorization.</p>
 <p class="tech">AWS · Azure · Python · AI</p>
-<a href="https://github.com/atabongforcha/cyberlab-security-portfolio/blob/main/engineering-showcase/README.md">View case study &rarr;</a>
+<a href="https://github.com/atabongforcha/cyberlab-security-portfolio/blob/main/engineering-showcase/README.md" aria-label="View case study: Hybrid cloud &amp; AI engineering">View case study &rarr;</a>
 </article>
 <article class="card" data-domain="Risk &amp; response">
 <div class="category">Risk &amp; response</div>
@@ -312,7 +312,7 @@ footer{background:#0b1724;color:#bcced7;padding:22px 0;font-size:.85rem}
 <span class="status">Reference design · live pending</span>
 <p>Prioritize vulnerabilities, define remediation decisions and document risk acceptance.</p>
 <p class="tech">Vulnerability management · risk</p>
-<a href="https://github.com/atabongforcha/cyberlab-security-portfolio/blob/main/umgc-modernized/CST610-P03-risk-remediation.md">View case study &rarr;</a>
+<a href="https://github.com/atabongforcha/cyberlab-security-portfolio/blob/main/umgc-modernized/CST610-P03-risk-remediation.md" aria-label="View case study: Risk remediation pipeline">View case study &rarr;</a>
 </article>
 <article class="card" data-domain="Forensics">
 <div class="category">Forensics</div>
@@ -320,7 +320,7 @@ footer{background:#0b1724;color:#bcced7;padding:22px 0;font-size:.85rem}
 <span class="status">Reference design · live pending</span>
 <p>Design repeatable evidence handling and validation procedures.</p>
 <p class="tech">DFIR · evidence integrity</p>
-<a href="https://github.com/atabongforcha/cyberlab-security-portfolio/blob/main/umgc-modernized/CST640-P02-evidence-imaging.md">View case study &rarr;</a>
+<a href="https://github.com/atabongforcha/cyberlab-security-portfolio/blob/main/umgc-modernized/CST640-P02-evidence-imaging.md" aria-label="View case study: Digital evidence imaging">View case study &rarr;</a>
 </article>
 <article class="card" data-domain="Risk &amp; response">
 <div class="category">Risk &amp; response</div>
@@ -328,7 +328,7 @@ footer{background:#0b1724;color:#bcced7;padding:22px 0;font-size:.85rem}
 <span class="status">Reference design · live pending</span>
 <p>Translate risk into control priorities, decision criteria and executive communication.</p>
 <p class="tech">GRC · strategy · leadership</p>
-<a href="https://github.com/atabongforcha/cyberlab-security-portfolio/blob/main/umgc-modernized/CBR600-P02-security-strategy-research.md">View case study &rarr;</a>
+<a href="https://github.com/atabongforcha/cyberlab-security-portfolio/blob/main/umgc-modernized/CBR600-P02-security-strategy-research.md" aria-label="View case study: Cybersecurity strategy &amp; governance">View case study &rarr;</a>
 </article>
 <article class="card" data-domain="Architecture">
 <div class="category">Architecture</div>
@@ -336,7 +336,7 @@ footer{background:#0b1724;color:#bcced7;padding:22px 0;font-size:.85rem}
 <span class="status">Reference design · live pending</span>
 <p>Evaluate segmentation, exposure and mitigation in an authorized testing scenario.</p>
 <p class="tech">Segmentation · assessment</p>
-<a href="https://github.com/atabongforcha/cyberlab-security-portfolio/blob/main/umgc-modernized/CST630-P01-network-security-assessment.md">View case study &rarr;</a>
+<a href="https://github.com/atabongforcha/cyberlab-security-portfolio/blob/main/umgc-modernized/CST630-P01-network-security-assessment.md" aria-label="View case study: Network security assessment">View case study &rarr;</a>
 </article>
 <article class="card" data-domain="Risk &amp; response">
 <div class="category">Risk &amp; response</div>
@@ -344,7 +344,7 @@ footer{background:#0b1724;color:#bcced7;padding:22px 0;font-size:.85rem}
 <span class="status">Reference design · live pending</span>
 <p>Define containment, investigation and recovery decisions for a mobile incident.</p>
 <p class="tech">Incident response · BYOD</p>
-<a href="https://github.com/atabongforcha/cyberlab-security-portfolio/blob/main/umgc-modernized/CST630-P02-byod-incident-response.md">View case study &rarr;</a>
+<a href="https://github.com/atabongforcha/cyberlab-security-portfolio/blob/main/umgc-modernized/CST630-P02-byod-incident-response.md" aria-label="View case study: Incident response &amp; BYOD">View case study &rarr;</a>
 </article>
 </div>
 <div class="links">
@@ -459,6 +459,6 @@ footer{background:#0b1724;color:#bcced7;padding:22px 0;font-size:.85rem}
 <footer>
 <div class="wrap">© 2026 Atabong Forcha · Independent portfolio. No employer systems, proprietary configurations, credentials or operational data are published.</div>
 </footer>
-<script>const filters=document.querySelector('.filters'),cards=[...document.querySelectorAll('.card')],results=document.querySelector('#results');const domains=['All',...new Set(cards.map(c=>c.dataset.domain))];function filter(domain){let count=0;for(const c of cards){c.hidden=domain!=='All'&&c.dataset.domain!==domain;if(!c.hidden)count++}for(const b of filters.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.textContent===domain));results.textContent=count+' case studies shown';}for(const domain of domains){const b=document.createElement('button');b.type='button';b.textContent=domain;b.setAttribute('aria-pressed',String(domain==='All'));b.addEventListener('click',()=>filter(domain));filters.appendChild(b)}filters.hidden=false;results.hidden=false;filter('All');</script>
+<script>const filters=document.querySelector('.filters'),cards=[...document.querySelectorAll('.card')],results=document.querySelector('#results');const domains=['All',...new Set(cards.map(c=>c.dataset.domain))];function filter(domain){let count=0;for(const c of cards){c.hidden=domain!=='All'&&c.dataset.domain!==domain;if(!c.hidden)count++}for(const b of filters.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.textContent===domain));results.textContent=count+(count===1?' case study shown':' case studies shown');}for(const domain of domains){const b=document.createElement('button');b.type='button';b.textContent=domain;b.setAttribute('aria-pressed',String(domain==='All'));b.addEventListener('click',()=>filter(domain));filters.appendChild(b)}filters.hidden=false;results.hidden=false;filter('All');</script>
 </body>
 </html>
