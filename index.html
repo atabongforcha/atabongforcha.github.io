@@ -1,243 +1,464 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Atabong Forcha, M.Sc. — Senior Cybersecurity Engineer and Security Architect. Enterprise security leadership, cloud architecture, Zero Trust, IAM, DevSecOps, detection engineering and evidence-based CyberLab projects.">
+<meta property="og:title" content="Atabong Forcha | Cybersecurity Engineering & Architecture">
+<meta property="og:description" content="Professional impact, security architecture, and a public evidence-based CyberLab portfolio.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://atabongforcha.github.io/">
+<link rel="canonical" href="https://atabongforcha.github.io/">
+<meta name="theme-color" content="#101e30">
+<title>Atabong Forcha | Senior Cybersecurity Engineer & Security Architect</title>
+<style>
+:root{--ink:#172a3c;--muted:#4e6376;--navy:#101e30;--deep:#142c40;--teal:#08786b;--mint:#a4e8cf;--paper:#f3f6f7;--line:#d5e0e5;--white:#fff;--width:1160px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);background:var(--paper);font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:16px;line-height:1.65}
+a{color:#07695b;text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible,button:focus-visible{outline:3px solid #d68a16;outline-offset:4px}
+h1,h2,h3,p{margin-top:0}
+h1,h2,h3{line-height:1.18;letter-spacing:-.035em}
+h1{font-size:clamp(2.8rem,6vw,5.15rem);margin-bottom:18px}
+h2{font-size:clamp(1.85rem,3.25vw,2.65rem);margin-bottom:14px}
+h3{font-size:1.22rem;margin-bottom:9px}
+p{margin-bottom:1rem}
+.wrap{width:min(var(--width),100% - 48px);margin:auto}
+.skip{position:absolute;left:12px;top:-80px;background:white;padding:10px;z-index:10}
+.skip:focus{top:10px}
+.site-nav{background:var(--navy);border-bottom:1px solid #314253}
+.nav-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0;flex-wrap:wrap}
+.brand{color:#fff;text-decoration:none;font-weight:800;letter-spacing:-.03em;font-size:1.14rem}
+.nav-links{display:flex;gap:5px 20px;flex-wrap:wrap}
+.nav-links a{color:#d4e4eb;text-decoration:none;font-size:.9rem;font-weight:630;white-space:nowrap}
+.nav-links a:hover{color:#fff;text-decoration:underline}
+.hero{background:linear-gradient(110deg,#101e30 20%,#183d4b 100%);color:#fff;padding:75px 0 82px}
+.hero-grid{display:grid;grid-template-columns:1.35fr .7fr;align-items:center;gap:58px}
+.kicker{font-weight:700;font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin-bottom:15px}
+.hero .kicker{color:var(--mint)}
+.role{font-size:clamp(1.25rem,2.7vw,1.8rem);font-weight:600;line-height:1.3;color:var(--mint);margin-bottom:16px}
+.hero p.lead{color:#dbe7ec;font-size:1.14rem;max-width:670px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.button{display:inline-flex;align-items:center;justify-content:center;padding:11px 17px;min-height:46px;border-radius:6px;font-weight:750;text-decoration:none;background:var(--teal);color:white;border:2px solid var(--teal);font-size:.94rem}
+.button:hover{background:#065e54;color:white}
+.button.light{background:var(--mint);color:var(--navy);border-color:var(--mint)}
+.button.ghost{background:transparent;border-color:#86a7b5;color:white}
+.button.outline{background:transparent;border-color:#08786b;color:#07695b}
+.hero-panel{border:1px solid #456471;padding:25px;border-radius:13px;background:#142a3b}
+.hero-panel h2{font-size:1.08rem;color:#c2e9df;letter-spacing:0}
+.hero-panel ul{padding:0;margin:0;list-style:none}
+.hero-panel li{border-top:1px solid #3d5663;padding:12px 0;color:#f1f6f5;font-weight:600;font-size:.96rem}
+.hero-panel li:last-child{padding-bottom:0}
+.section{padding:64px 0;scroll-margin-top:20px}
+.section.white{background:#fff}
+.section-head{max-width:800px;margin-bottom:27px}
+.section-head p{color:var(--muted)}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.metric{padding:24px;background:#fff}
+.metric strong{display:block;font-size:2.2rem;line-height:1;color:var(--teal);letter-spacing:-.05em;margin-bottom:10px}
+.metric span{font-weight:650}
+.small{font-size:.875rem;color:var(--muted);margin-top:13px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.skills{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.skill{padding:13px 14px;border:1px solid var(--line);border-radius:7px;background:#fff;font-size:.92rem;font-weight:630}
+.evidence{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:24px 0}
+.evidence div{background:#e7f2ef;border:1px solid #c4ddd5;padding:17px;border-radius:8px}
+.evidence strong{display:block;color:#07695b;font-size:1.65rem;letter-spacing:-.04em}
+.evidence span{font-size:.88rem;font-weight:650}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:white;border:1px solid var(--line);border-radius:10px;padding:20px;display:flex;flex-direction:column;min-width:0;box-shadow:0 4px 14px #172a3c05}
+.category{color:#07695b;font-size:.78rem;font-weight:750;text-transform:uppercase;letter-spacing:.055em;margin-bottom:12px}
+.status{font-size:.79rem;font-weight:700;background:#eaf2f4;border-radius:4px;padding:4px 7px;align-self:flex-start;margin-bottom:14px;color:#284d61}
+.card p{font-size:.94rem;color:var(--muted);flex:1}
+.card .tech{font-size:.81rem;color:#385369;margin-bottom:12px;flex:none}
+.card a{font-weight:700;font-size:.93rem;align-self:flex-start;margin-top:auto}
+.links{display:flex;flex-wrap:wrap;gap:12px 22px;font-weight:650;margin-top:18px}
+.diagram{background:var(--navy);color:white;padding:25px;border-radius:12px}
+.diagram h3{color:#fff}
+.diagram p{color:#dbe7ec;font-size:.9rem}
+.flow{display:grid;grid-template-columns:1fr;gap:5px;text-align:center}
+.node{border:1px solid #557886;background:#1a3648;padding:13px;border-radius:7px;font-weight:700;color:#fff}
+.node small{display:block;font-weight:400;color:#c9e2e6}
+.arrow{color:var(--mint);font-weight:900;line-height:1.1}
+.list{padding-left:21px;margin:0}
+.list li{margin-bottom:10px}
+.credential{border-top:1px solid var(--line);padding-top:18px;margin-top:18px}
+.contact{background:var(--navy);color:white}
+.contact p{color:#d5e3e8}
+.contact .kicker{color:var(--mint)}
+footer{background:#0b1724;color:#bcced7;padding:22px 0;font-size:.85rem}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 16px}
+.filters button{border:1px solid #91a9ae;background:white;color:var(--ink);font:inherit;font-size:.86rem;font-weight:650;border-radius:5px;padding:7px 12px;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--teal);color:white;border-color:var(--teal)}
+[hidden]{display:none!important}
+#results{min-height:1.4em;margin:0 0 12px;color:var(--muted);font-size:.86rem}
+@media(max-width:850px){.hero-grid,.split{grid-template-columns:1fr;gap:24px}
+.hero{padding:50px 0}
+.cards{grid-template-columns:repeat(2,1fr)}
+.evidence{grid-template-columns:repeat(2,1fr)}
+.hero-panel{max-width:600px}
+.section{padding:42px 0}
+}
+@media(max-width:560px){.wrap{width:calc(100% - 32px)}
+.nav-row{align-items:flex-start}
+.nav-links{gap:8px 14px}
+.cards,.skills{grid-template-columns:1fr}
+.metrics{grid-template-columns:repeat(2,1fr)}
+.metric{padding:15px}
+.metric strong{font-size:1.8rem}
+.evidence div{padding:13px}
+.hero-panel{padding:18px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}
+}
+@media print{.site-nav,.filters,.actions,footer,.skip{display:none}
+.hero,.diagram,.contact{background:white;color:black}
+.hero .kicker,.hero .role,.hero p.lead,.contact p,.diagram p,.diagram h3{color:black}
+.hero-panel{display:none}
+.section,.hero{padding:16px 0}
+.card{break-inside:avoid}
+.wrap{width:100%}
+}
 
- <meta
-  name="description"
-  content="Atabong Forcha's cybersecurity portfolio featuring security architecture, multi-cloud security, Zero Trust, IAM, DevSecOps, detection engineering, AI security, and NIST RMF."
->
-
-  <title>Atabong Forcha | Cybersecurity Portfolio</title>
-
-  <style>
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      line-height: 1.6;
-      color: #1f2937;
-      background: #f8fafc;
-    }
-
-    nav {
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      padding: 16px 20px;
-      text-align: center;
-      background: #0f172a;
-      border-bottom: 1px solid #334155;
-    }
-
-    nav a {
-      margin: 0 14px;
-      color: white;
-      font-weight: bold;
-      text-decoration: none;
-    }
-
-    nav a:hover {
-      color: #60a5fa;
-    }
-
-    header {
-      padding: 70px 20px;
-      color: white;
-      text-align: center;
-      background: #0f172a;
-    }
-
-    header h1 {
-      margin: 0 0 10px;
-      font-size: 42px;
-    }
-
-    header p {
-      max-width: 900px;
-      margin: auto;
-      font-size: 18px;
-    }
-
-    main {
-      max-width: 1000px;
-      margin: 40px auto;
-      padding: 0 20px;
-    }
-
-    section {
-      margin-bottom: 25px;
-      padding: 30px;
-      background: white;
-      border-radius: 10px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-      scroll-margin-top: 90px;
-    }
-
-    h2 {
-      color: #0f172a;
-    }
-
-    .project-link,
-    .contact-links a {
-      display: inline-block;
-      padding: 10px 16px;
-      color: white;
-      background: #2563eb;
-      text-decoration: none;
-      border-radius: 6px;
-    }
-
-    .project-link {
-      margin-top: 10px;
-    }
-
-    .contact-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 20px;
-    }
-
-    .project-link:hover,
-    .contact-links a:hover {
-      background: #1d4ed8;
-    }
-
-    footer {
-      padding: 25px;
-      color: white;
-      text-align: center;
-      background: #0f172a;
-    }
-
-    @media (max-width: 600px) {
-      nav a {
-        display: inline-block;
-        margin: 6px 8px;
-      }
-
-      header {
-        padding: 50px 20px;
-      }
-
-      header h1 {
-        font-size: 34px;
-      }
-
-      main {
-        padding: 0 15px;
-      }
-
-      section {
-        padding: 24px;
-      }
-    }
-  </style>
+</style>
 </head>
-
 <body>
-  <nav aria-label="Main navigation">
-    <a href="#about">About</a>
-    <a href="#cyberlab">CyberLab</a>
-    <a href="#aws">AWS Security</a>
-    <a href="#contact">Contact</a>
-  </nav>
-
-  <header>
-    <h1>Atabong Forcha</h1>
-
-    <p>
-      Senior Cybersecurity Engineer and Security Architect specializing in multi-cloud security, Zero Trust, IAM, DevSecOps, detection engineering, AI security, and NIST RMF.
-    </p>
-  </header>
-
-  <main>
-    <section id="about">
-      <h2>Professional Profile</h2>
-
-      <p>
-        Senior Cybersecurity Engineer and Architect with 12+ years of experience designing and securing enterprise, cloud, and hybrid environments across government, commercial, and regulated organizations. Expertise spans security architecture, multi-cloud security, Zero Trust, IAM, DevSecOps, detection engineering, vulnerability management, GRC, and AI security.
-      </p>
-    </section>
-
-    <section id="cyberlab">
-      <h2>CyberLab Security Portfolio</h2>
-
-      <p>
-        Hands-on cybersecurity projects demonstrating cloud security, IAM and Zero Trust,
-  security architecture, detection engineering, incident response, vulnerability
-  management, DevSecOps, compliance, and AI security.
-      </p>
-
-      <a
-        class="project-link"
-        href="https://github.com/atabongforcha/cyberlab-security-portfolio"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        View CyberLab Portfolio
-      </a>
-    </section>
-
-    <section id="aws">
-      <h2>AWS Cybersecurity Lab</h2>
-
-      <p>
-        Implemented least-privilege EC2 administration using IAM roles and
-        AWS Systems Manager. Configured CloudTrail, CloudWatch Logs, metric
-        filters, alarms, and Amazon SNS notifications to detect unauthorized
-        API activity.
-      </p>
-
-      <a
-        class="project-link"
-        href="https://github.com/atabongforcha/aws-cybersecurity-lab"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        View AWS Security Project
-      </a>
-    </section>
-
-    <section id="contact">
-      <h2>Contact</h2>
-
-      <p>
-        Connect with me to discuss Senior Cybersecurity Engineering, Security Architecture,
-  Cloud Security, DevSecOps, and AI Security opportunities.
-      </p>
-
-      <div class="contact-links">
-        <a
-          href="https://github.com/atabongforcha"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          GitHub
-        </a>
-
-        <a
-          href="https://www.linkedin.com/in/atabong-forcha/"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          LinkedIn
-        </a>
-
-        <a href="mailto:brandonforcha@gmail.com">
-          Email
-        </a>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <p>© 2026 Atabong Forcha | Cybersecurity Portfolio</p>
-  </footer>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="site-nav" aria-label="Main navigation">
+<div class="wrap nav-row">
+<a class="brand" href="#home">Atabong Forcha</a>
+<div class="nav-links">
+<a href="#about">About</a>
+<a href="#expertise">Expertise</a>
+<a href="#projects">Projects</a>
+<a href="#architecture">Architecture</a>
+<a href="#leadership">Leadership</a>
+<a href="#credentials">Education</a>
+<a href="#resume">Resume</a>
+<a href="#contact">Contact</a>
+</div>
+</div>
+</nav>
+<header id="home" class="hero">
+<div class="wrap hero-grid">
+<div>
+<p class="kicker">Cybersecurity Engineering &amp; Architecture</p>
+<h1>Atabong Forcha, M.Sc.</h1>
+<p class="role">Senior Cybersecurity Engineer &amp; Security Architect</p>
+<p class="lead">Designing secure, resilient cloud and enterprise systems. Bringing 12+ years of experience in security architecture, engineering delivery, detection engineering and technical leadership.</p>
+<div class="actions">
+<a class="button light" href="#projects">Explore case studies</a>
+<a class="button ghost" href="#resume">Professional profile</a>
+<a class="button ghost" href="#contact">Contact me</a>
+</div>
+</div>
+<aside class="hero-panel">
+<h2>Areas of specialization</h2>
+<ul>
+<li>Cloud &amp; hybrid security architecture</li>
+<li>Zero Trust &amp; identity engineering</li>
+<li>DevSecOps &amp; security automation</li>
+<li>Detection engineering &amp; incident response</li>
+<li>AI security &amp; risk governance</li>
+</ul>
+</aside>
+</div>
+</header>
+<main id="main">
+<section id="about" class="section white">
+<div class="wrap">
+<div class="section-head">
+<h2>Professional impact</h2>
+<p>Experience securing enterprise, government and regulated environments. Selected professional career outcomes, distinct from independent CyberLab results.</p>
+</div>
+<div class="metrics">
+<div class="metric">
+<strong>20+</strong>
+<span>Cloud and hybrid systems architected</span>
+</div>
+<div class="metric">
+<strong>4,000+</strong>
+<span>Endpoints in vulnerability management scope</span>
+</div>
+<div class="metric">
+<strong>97%</strong>
+<span>Patch compliance achieved</span>
+</div>
+<div class="metric">
+<strong>40%</strong>
+<span>Improvement in deployment speed</span>
+</div>
+<div class="metric">
+<strong>42%</strong>
+<span>Reduction in incident escalation time</span>
+</div>
+<div class="metric">
+<strong>8</strong>
+<span>Engineers led</span>
+</div>
+</div>
+</div>
+</section>
+<section id="expertise" class="section">
+<div class="wrap split">
+<div>
+<h2>Engineering expertise</h2>
+<p>I connect architecture decisions with practical implementation and operational assurance: translating business risk into controls, automating delivery, validating detection coverage and communicating residual risk.</p>
+<p>My approach emphasizes least privilege, defense in depth, secure defaults and continuous monitoring.</p>
+</div>
+<div class="skills">
+<div class="skill">AWS · Azure · cloud and hybrid security</div>
+<div class="skill">Zero Trust · IAM · Active Directory</div>
+<div class="skill">Infrastructure as code · Terraform</div>
+<div class="skill">DevSecOps · CI/CD · SAST/DAST</div>
+<div class="skill">Splunk · Wazuh · MITRE ATT&amp;CK</div>
+<div class="skill">Incident response · vulnerability management</div>
+<div class="skill">NIST RMF · SP 800-53 · GRC</div>
+<div class="skill">AI security · policy enforcement</div>
+</div>
+</div>
+</section>
+<section id="projects" class="section white">
+<div class="wrap">
+<div class="section-head">
+<h2>CyberLab security portfolio</h2>
+<p>Independent lab demonstrations, modernized graduate case studies and engineering references. Every featured project links to its source documentation.</p>
+</div>
+<div class="evidence">
+<div>
+<strong>10</strong>
+<span>Existing lab project folders</span>
+</div>
+<div>
+<strong>31</strong>
+<span>Modernized graduate case studies</span>
+</div>
+<div>
+<strong>50</strong>
+<span>Roadmap entries</span>
+</div>
+<div>
+<strong>94/94</strong>
+<span>UMGC offline fixture checks</span>
+</div>
+</div>
+<p class="small">The 31 case studies map to the roadmap; they are not 31 additional completed deployments. Offline fixture checks are reference tests, not proof of live control effectiveness. Live UMGC acceptance was not verified in the December 26 run.</p>
+<div class="filters" aria-label="Filter case studies" hidden>
+</div>
+<p id="results" role="status" hidden>
+</p>
+<div class="cards">
+<article class="card" data-domain="Cloud security">
+<div class="category">Cloud security</div>
+<h3>AWS EC2, IAM &amp; Systems Manager</h3>
+<span class="status">Existing lab evidence</span>
+<p>Least-privilege administration and secure access without relying on direct inbound SSH.</p>
+<p class="tech">AWS · IAM · SSM</p>
+<a href="https://github.com/atabongforcha/cyberlab-security-portfolio/blob/main/07-aws-ec2-iam-ssm-hardening">View case study &rarr;</a>
+</article>
+<article class="card" data-domain="Cloud security">
+<div class="category">Cloud security</div>
+<h3>AWS detection &amp; monitoring</h3>
+<span class="status">Existing lab evidence</span>
+<p>CloudTrail events, CloudWatch Logs, metric filters and alert notifications.</p>
+<p class="tech">CloudTrail · CloudWatch · SNS</p>
+<a href="https://github.com/atabongforcha/cyberlab-security-portfolio/blob/main/08-aws-cloudtrail-cloudwatch-alerting">View case study &rarr;</a>
+</article>
+<article class="card" data-domain="Detection engineering">
+<div class="category">Detection engineering</div>
+<h3>Active Directory password spray detection</h3>
+<span class="status">Documented lab exercise</span>
+<p>Correlate authentication events with Splunk and investigate a scheduled alert in a controlled environment.</p>
+<p class="tech">Splunk · Windows events · MITRE ATT&amp;CK</p>
+<a href="https://github.com/atabongforcha/cyberlab-security-portfolio/blob/main/10-password-spray-detection">View case study &rarr;</a>
+</article>
+<article class="card" data-domain="Detection engineering">
+<div class="category">Detection engineering</div>
+<h3>Endpoint security monitoring</h3>
+<span class="status">Existing lab evidence</span>
+<p>Use Wazuh endpoint monitoring and Windows security telemetry to support triage.</p>
+<p class="tech">Wazuh · Windows · Linux</p>
+<a href="https://github.com/atabongforcha/cyberlab-security-portfolio/blob/main/05-wazuh-siem-endpoint-monitoring">View case study &rarr;</a>
+</article>
+<article class="card" data-domain="Architecture">
+<div class="category">Architecture</div>
+<h3>Healthcare Zero Trust IAM</h3>
+<span class="status">Reference design · live pending</span>
+<p>Model identity trust boundaries, least privilege and security control mappings.</p>
+<p class="tech">Zero Trust · IAM · NIST</p>
+<a href="https://github.com/atabongforcha/cyberlab-security-portfolio/blob/main/umgc-modernized/CST610-P01-zero-trust-iam.md">View case study &rarr;</a>
+</article>
+<article class="card" data-domain="DevSecOps">
+<div class="category">DevSecOps</div>
+<h3>Secure cloud software delivery</h3>
+<span class="status">Reference design · live pending</span>
+<p>Design pipeline security gates, automated checks and assurance evidence.</p>
+<p class="tech">CI/CD · SAST/DAST · assurance</p>
+<a href="https://github.com/atabongforcha/cyberlab-security-portfolio/blob/main/umgc-modernized/CST620-P04-secure-cloud-sdlc.md">View case study &rarr;</a>
+</article>
+<article class="card" data-domain="AI security">
+<div class="category">AI security</div>
+<h3>Hybrid cloud &amp; AI engineering</h3>
+<span class="status">Offline-tested reference · live pending</span>
+<p>Review AWS/Azure architecture, policy tests and AI tool-mediated authorization.</p>
+<p class="tech">AWS · Azure · Python · AI</p>
+<a href="https://github.com/atabongforcha/cyberlab-security-portfolio/blob/main/engineering-showcase/README.md">View case study &rarr;</a>
+</article>
+<article class="card" data-domain="Risk &amp; response">
+<div class="category">Risk &amp; response</div>
+<h3>Risk remediation pipeline</h3>
+<span class="status">Reference design · live pending</span>
+<p>Prioritize vulnerabilities, define remediation decisions and document risk acceptance.</p>
+<p class="tech">Vulnerability management · risk</p>
+<a href="https://github.com/atabongforcha/cyberlab-security-portfolio/blob/main/umgc-modernized/CST610-P03-risk-remediation.md">View case study &rarr;</a>
+</article>
+<article class="card" data-domain="Forensics">
+<div class="category">Forensics</div>
+<h3>Digital evidence imaging</h3>
+<span class="status">Reference design · live pending</span>
+<p>Design repeatable evidence handling and validation procedures.</p>
+<p class="tech">DFIR · evidence integrity</p>
+<a href="https://github.com/atabongforcha/cyberlab-security-portfolio/blob/main/umgc-modernized/CST640-P02-evidence-imaging.md">View case study &rarr;</a>
+</article>
+<article class="card" data-domain="Risk &amp; response">
+<div class="category">Risk &amp; response</div>
+<h3>Cybersecurity strategy &amp; governance</h3>
+<span class="status">Reference design · live pending</span>
+<p>Translate risk into control priorities, decision criteria and executive communication.</p>
+<p class="tech">GRC · strategy · leadership</p>
+<a href="https://github.com/atabongforcha/cyberlab-security-portfolio/blob/main/umgc-modernized/CBR600-P02-security-strategy-research.md">View case study &rarr;</a>
+</article>
+<article class="card" data-domain="Architecture">
+<div class="category">Architecture</div>
+<h3>Network security assessment</h3>
+<span class="status">Reference design · live pending</span>
+<p>Evaluate segmentation, exposure and mitigation in an authorized testing scenario.</p>
+<p class="tech">Segmentation · assessment</p>
+<a href="https://github.com/atabongforcha/cyberlab-security-portfolio/blob/main/umgc-modernized/CST630-P01-network-security-assessment.md">View case study &rarr;</a>
+</article>
+<article class="card" data-domain="Risk &amp; response">
+<div class="category">Risk &amp; response</div>
+<h3>Incident response &amp; BYOD</h3>
+<span class="status">Reference design · live pending</span>
+<p>Define containment, investigation and recovery decisions for a mobile incident.</p>
+<p class="tech">Incident response · BYOD</p>
+<a href="https://github.com/atabongforcha/cyberlab-security-portfolio/blob/main/umgc-modernized/CST630-P02-byod-incident-response.md">View case study &rarr;</a>
+</article>
+</div>
+<div class="links">
+<a href="https://github.com/atabongforcha/cyberlab-security-portfolio">Full GitHub portfolio</a>
+<a href="https://github.com/atabongforcha/cyberlab-security-portfolio/blob/main/ROADMAP.md">Project roadmap</a>
+<a href="https://github.com/atabongforcha/cyberlab-security-portfolio/blob/main/umgc-modernized/README.md">Graduate case studies</a>
+<a href="https://github.com/atabongforcha/cyberlab-security-portfolio/blob/main/umgc-modernized/VALIDATION-STATUS-2026-12-26.md">Validation report</a>
+<a href="https://github.com/atabongforcha/aws-cybersecurity-lab">AWS lab repository</a>
+</div>
+</div>
+</section>
+<section id="architecture" class="section">
+<div class="wrap split">
+<div>
+<h2>Security architecture &amp; engineering evidence</h2>
+<p>Explore reference architecture diagrams, cloud infrastructure examples, policy enforcement and reproducible tests in the engineering showcase.</p>
+<ul class="list">
+<li>Hybrid trust boundaries and AWS/Azure architecture</li>
+<li>Identity, segmentation, secure administration and telemetry design</li>
+<li>Reproducible Python policy and AI tool-authorization reference tests</li>
+<li>33/33 additional offline reference unit tests on synthetic inputs; Terraform examples are review-only and not provider-validated or deployed.</li>
+</ul>
+<div class="links">
+<a href="https://github.com/atabongforcha/cyberlab-security-portfolio/blob/main/engineering-showcase/ARCHITECTURE.md">Architecture diagrams</a>
+<a href="https://github.com/atabongforcha/cyberlab-security-portfolio/blob/main/engineering-showcase/VALIDATION.md">Acceptance plan</a>
+<a href="https://github.com/atabongforcha/cyberlab-security-portfolio/blob/main/03-splunk-siem-detection-engineering">Splunk evidence</a>
+<a href="https://github.com/atabongforcha/cyberlab-security-portfolio/blob/main/05-wazuh-siem-endpoint-monitoring">Wazuh evidence</a>
+</div>
+</div>
+<div class="diagram">
+<h3>Illustrative control flow</h3>
+<p>Conceptual design, not a claim of a deployed enterprise topology.</p>
+<div class="flow" aria-label="Conceptual control flow: verify identity, enforce policy, monitor events, and validate response">
+<div class="node">Verify identity<small>Authentication · role and trust context</small>
+</div>
+<div class="arrow" aria-hidden="true">↓</div>
+<div class="node">Enforce access policy<small>Least privilege · scoped authorization</small>
+</div>
+<div class="arrow" aria-hidden="true">↓</div>
+<div class="node">Collect telemetry<small>CloudTrail · endpoint logs · SIEM</small>
+</div>
+<div class="arrow" aria-hidden="true">↓</div>
+<div class="node">Detect, respond &amp; improve<small>Alert validation · remediation · evidence</small>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="leadership" class="section white">
+<div class="wrap split">
+<div>
+<h2>Technical leadership</h2>
+<p>Security engineering is more than deploying tools. It requires setting technical direction, evaluating risk trade-offs, coordinating stakeholders and ensuring that controls are effective and supportable.</p>
+</div>
+<ul class="list">
+<li>Lead and mentor engineering teams; drive delivery across security and platform stakeholders.</li>
+<li>Translate requirements into architecture decisions, control designs and implementation priorities.</li>
+<li>Integrate automated security gates and monitoring into engineering workflows.</li>
+<li>Coordinate incident response, tabletop exercises and continuous improvement.</li>
+<li>Support risk management, control assessments and audit-ready documentation.</li>
+</ul>
+</div>
+</section>
+<section id="credentials" class="section">
+<div class="wrap split">
+<div>
+<h2>Education &amp; credentials</h2>
+<div class="credential">
+<h3>M.Sc. Cybersecurity Technology</h3>
+<p>University of Maryland Global Campus · 2018</p>
+</div>
+<div class="credential">
+<h3>B.Sc. Geology</h3>
+<p>University of Dschang · 2009</p>
+</div>
+<div class="credential">
+<h3>Additional training and certification</h3>
+<p>CompTIA Security+; Linux systems administration background.</p>
+</div>
+</div>
+<div>
+<h3>Graduate cybersecurity modernization</h3>
+<p>Six graduate course areas: cybersecurity foundations, attack prevention, exploitation and mitigation, digital forensics, cybersecurity leadership, and capstone.</p>
+<a href="https://github.com/atabongforcha/cyberlab-security-portfolio/blob/main/umgc-modernized/README.md">Explore the 31 modernized case studies &rarr;</a>
+</div>
+</div>
+</section>
+<section id="resume" class="section white">
+<div class="wrap split">
+<div>
+<h2>Professional profile</h2>
+<p>A public, privacy-conscious career summary highlighting core experience, credentials and project resources. Full resume available on request.</p>
+</div>
+<div class="actions">
+<a class="button" download="Atabong_Forcha_Professional_Summary.txt" href="data:text/plain;charset=utf-8,Atabong%20Forcha%2C%20M.Sc.%0ASenior%20Cybersecurity%20Engineer%20%7C%20Security%20Architect%0A%0AProfessional%20summary%0A12%2B%20years%20of%20cybersecurity%20experience%20across%20enterprise%2C%20government%20and%20regulated%20environments.%20Focus%3A%20cloud%20security%2C%20Zero%20Trust%2C%20IAM%2C%20DevSecOps%2C%20detection%20engineering%2C%20AI%20security%20and%20NIST%20RMF.%0A%0AProfessional%20experience%20highlights%0ADesigned%20security%20architecture%20for%2020%2B%20cloud%2Fhybrid%20systems%3B%20managed%20vulnerability%20remediation%20across%204%2C000%2B%20endpoints%3B%20achieved%2097%25%20patch%20compliance%3B%20improved%20deployment%20speed%20by%2040%25%3B%20reduced%20incident%20escalation%20times%20by%2042%25%3B%20led%208%20engineers.%0A%0AEducation%0AM.Sc.%2C%20Cybersecurity%20Technology%20%E2%80%94%20University%20of%20Maryland%20Global%20Campus%20(2018)%0AB.Sc.%2C%20Geology%20%E2%80%94%20University%20of%20Dschang%20(2009)%0A%0APortfolio%0Ahttps%3A%2F%2Fatabongforcha.github.io%2F%0Ahttps%3A%2F%2Fgithub.com%2Fatabongforcha%2Fcyberlab-security-portfolio%0Ahttps%3A%2F%2Fwww.linkedin.com%2Fin%2Fatabong-forcha%2F%0A%0APublic%20professional%20summary%3B%20full%20resume%20available%20on%20request.%0A">Download professional summary</a>
+<a class="button outline" href="https://www.linkedin.com/in/atabong-forcha/">View LinkedIn profile</a>
+</div>
+</div>
+</section>
+<section id="contact" class="section contact">
+<div class="wrap">
+<h2>Let's discuss your security challenges.</h2>
+<p>Connect about senior cybersecurity engineering, security architecture, cloud security, DevSecOps and AI security opportunities.</p>
+<div class="actions">
+<a class="button light" href="mailto:brandonforcha@gmail.com">Email me</a>
+<a class="button ghost" href="https://www.linkedin.com/in/atabong-forcha/">LinkedIn</a>
+<a class="button ghost" href="https://github.com/atabongforcha">GitHub</a>
+</div>
+</div>
+</section>
+</main>
+<footer>
+<div class="wrap">© 2026 Atabong Forcha · Independent portfolio. No employer systems, proprietary configurations, credentials or operational data are published.</div>
+</footer>
+<script>const filters=document.querySelector('.filters'),cards=[...document.querySelectorAll('.card')],results=document.querySelector('#results');const domains=['All',...new Set(cards.map(c=>c.dataset.domain))];function filter(domain){let count=0;for(const c of cards){c.hidden=domain!=='All'&&c.dataset.domain!==domain;if(!c.hidden)count++}for(const b of filters.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.textContent===domain));results.textContent=count+' case studies shown';}for(const domain of domains){const b=document.createElement('button');b.type='button';b.textContent=domain;b.setAttribute('aria-pressed',String(domain==='All'));b.addEventListener('click',()=>filter(domain));filters.appendChild(b)}filters.hidden=false;results.hidden=false;filter('All');</script>
 </body>
 </html>
