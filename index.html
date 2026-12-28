@@ -10,6 +10,8 @@
 <meta property="og:url" content="https://atabongforcha.github.io/">
 <link rel="canonical" href="https://atabongforcha.github.io/">
 <meta name="theme-color" content="#101e30">
+<link rel="icon" type="image/png" sizes="96x96" href="forcha-cybertech-icon.png">
+<link rel="apple-touch-icon" href="forcha-cybertech-icon.png">
 <title>Atabong Forcha | Senior Cybersecurity Engineer & Security Architect</title>
 <style>
 :root{--ink:#14233f;--muted:#4b5c78;--navy:#0b1632;--teal:#087d81;--mint:#71f0d8;--paper:#f0f5ff;--line:#dce5f5;--white:#fff;--width:1200px}
@@ -36,13 +38,16 @@
 @media(max-width:980px){.training-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.training-inquiry{grid-template-columns:1fr}.training-inquiry .actions{justify-content:flex-start}}
 @media(max-width:600px){.training-grid{grid-template-columns:1fr}.training-course{padding:20px}.training-inquiry{padding:22px}}
 @media print{#training,.training-inquiry{background:white!important;color:black!important}.training-inquiry p{color:black}.training-course{break-inside:avoid;box-shadow:none}}
+
+/* Forcha CyberTech visual enhancements; existing layout and project filters remain unchanged. */
+.brand:before{display:none}.brand-mark{width:36px;height:36px;border-radius:9px;flex:none;box-shadow:0 0 20px #3bc7e44a}.brand-name{display:grid;line-height:1.15}.brand-name small{font-size:.71rem;font-weight:650;letter-spacing:.07em;text-transform:uppercase;color:#a9d7f8;margin-top:4px}.hero-portrait{display:flex;justify-content:center;margin:0 0 24px}.hero-portrait img{display:block;width:136px;height:136px;object-fit:cover;object-position:center 30%;border-radius:50%;border:4px solid #a2f6ed;box-shadow:0 0 0 7px #ffffff13,0 10px 35px #07112660;background:white}.button.training-cta{background:#ffffff0c;border-color:#83f5e0;color:#a0f8e5}.button.training-cta:hover{background:#a0f8e5;color:#102441}.visual-evidence{margin-top:42px}.visual-evidence>p{color:var(--muted)}.visual-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.visual-card{margin:0;background:white;border:1px solid var(--line);border-radius:17px;overflow:hidden;box-shadow:0 6px 20px #152b5610}.visual-frame{display:grid;place-items:center;padding:12px;background:#eaf0f9;border-bottom:1px solid var(--line);aspect-ratio:16/9}.visual-frame img{width:100%;height:100%;object-fit:contain;min-height:0}.visual-card figcaption{padding:20px}.visual-card figcaption p{color:var(--muted);font-size:.95rem}.visual-card figcaption a{font-weight:700}.reference-map{margin-top:30px;padding:28px;border:1px solid #d3dff5;border-radius:20px;background:#fff;box-shadow:0 8px 20px #23326a12}.reference-map>p{color:var(--muted)}.reference-flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:20px 0}.reference-stage{position:relative;min-width:0;padding:18px 15px;border-radius:12px;background:#eef4ff;border:1px solid #d3dff5;border-top:4px solid #416cde}.reference-stage:nth-child(2){background:#e7f9f5;border-top-color:#087d81}.reference-stage:nth-child(3){background:#f4edff;border-top-color:#7851c1}.reference-stage:nth-child(4){background:#fff4e4;border-top-color:#b87118}.reference-stage+ .reference-stage:before{content:'›';position:absolute;top:50%;left:-12px;transform:translate(-50%,-50%);background:#fff;color:#516eaf;border-radius:50%;width:22px;height:22px;line-height:20px;text-align:center;font-weight:800}.reference-stage strong{display:block;margin-bottom:7px;font-size:1rem;color:var(--ink)}.reference-stage span{display:block;font-size:.9rem;line-height:1.5;color:var(--muted)}@media(max-width:980px){.reference-flow{grid-template-columns:repeat(2,minmax(0,1fr))}.reference-stage+ .reference-stage:before{display:none}.hero-portrait img{width:124px;height:124px}}@media(max-width:600px){.visual-grid,.reference-flow{grid-template-columns:1fr}.reference-map{padding:20px}.visual-frame{padding:8px}.hero-portrait img{width:112px;height:112px}.brand-mark{width:34px;height:34px}}@media print{.visual-card,.reference-map{break-inside:avoid;box-shadow:none}.visual-frame{background:white}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <nav class="site-nav" aria-label="Main navigation">
 <div class="wrap nav-row">
-<a class="brand" href="#home">Atabong Forcha</a>
+<a class="brand" href="#home"><img class="brand-mark" src="forcha-cybertech-icon.png" width="36" height="36" alt=""><span class="brand-name">Atabong Forcha<small>Forcha CyberTech</small></span></a>
 <div class="nav-links">
 <a href="#about">About</a>
 <a href="#expertise">Expertise</a>
@@ -67,9 +72,11 @@
 <a class="button light" href="#projects">Explore case studies</a>
 <a class="button ghost" href="#resume">Professional profile</a>
 <a class="button ghost" href="#contact">Contact me</a>
+<a class="button training-cta" href="#training">Explore Training &amp; Mentorship</a>
 </div>
 </div>
 <aside class="hero-panel">
+<div class="hero-portrait"><img src="forcha-headshot.png" width="681" height="681" alt="Professional headshot of Atabong Forcha" fetchpriority="high"></div>
 <h2>Areas of specialization</h2>
 <ul>
 <li>Cloud &amp; hybrid security architecture</li>
@@ -278,6 +285,14 @@
 <a href="https://github.com/atabongforcha/cyberlab-security-portfolio/blob/main/umgc-modernized/VALIDATION-STATUS-2026-12-26.md">Validation report</a>
 <a href="https://github.com/atabongforcha/aws-cybersecurity-lab">AWS lab repository</a>
 </div>
+<div class="visual-evidence" aria-labelledby="visual-evidence-heading">
+<h3 id="visual-evidence-heading">CyberLab detection evidence</h3>
+<p>Selected screenshots from documented, controlled home-lab exercises. These are existing lab artifacts, not production monitoring data.</p>
+<div class="visual-grid">
+<figure class="visual-card"><a class="visual-frame" href="https://github.com/atabongforcha/cyberlab-security-portfolio/blob/main/10-password-spray-detection/evidence/04-password-spray-detection-results.png" aria-label="View original password-spray detection image"><img src="https://github.com/atabongforcha/cyberlab-security-portfolio/raw/main/10-password-spray-detection/evidence/04-password-spray-detection-results.png" width="2047" height="689" loading="lazy" alt="Splunk search results from the controlled password-spray detection exercise"></a><figcaption><h3>Password-spray detection</h3><p>Splunk correlation identifies failed authentication across authorized test accounts.</p><a href="https://github.com/atabongforcha/cyberlab-security-portfolio/blob/main/10-password-spray-detection">View documented exercise</a></figcaption></figure>
+<figure class="visual-card"><a class="visual-frame" href="https://github.com/atabongforcha/cyberlab-security-portfolio/blob/main/04-account-lockout-detection/splunk-4771-4740-correlation.png" aria-label="View original account lockout correlation image"><img src="https://github.com/atabongforcha/cyberlab-security-portfolio/raw/main/04-account-lockout-detection/splunk-4771-4740-correlation.png" width="3367" height="1201" loading="lazy" alt="Splunk account-lockout correlation results for Kerberos failures and lockouts"></a><figcaption><h3>Account lockout investigation</h3><p>Existing lab correlation evidence connects Kerberos authentication failures with account lockout events.</p><a href="https://github.com/atabongforcha/cyberlab-security-portfolio/blob/main/04-account-lockout-detection">View documented exercise</a></figcaption></figure>
+</div>
+</div>
 </div>
 </section>
 <section id="architecture" class="section">
@@ -314,6 +329,19 @@
 <div class="node">Detect, respond &amp; improve<small>Alert validation · remediation · evidence</small>
 </div>
 </div>
+</div>
+</div>
+<div class="wrap">
+<div class="reference-map" aria-labelledby="reference-map-heading">
+<h3 id="reference-map-heading">Hybrid CyberLab &amp; cloud assurance</h3>
+<p>Proposed logical architecture from the engineering showcase. Cloud deployment and live acceptance remain pending.</p>
+<div class="reference-flow" aria-label="Conceptual evidence flow from authorized lab workloads through local collection and evidence review to proposed cloud storage">
+<div class="reference-stage"><strong>Identity &amp; workloads</strong><span>Test identities, Windows endpoints, least-privilege access</span></div>
+<div class="reference-stage"><strong>Local SIEM</strong><span>Approved event collection, Splunk and Wazuh</span></div>
+<div class="reference-stage"><strong>Evidence review</strong><span>Validate detections, sanitize metrics, preserve evidence</span></div>
+<div class="reference-stage"><strong>Cloud assurance</strong><span>Proposed AWS and Azure evidence storage; gated CI review</span></div>
+</div>
+<a href="https://github.com/atabongforcha/cyberlab-security-portfolio/blob/main/engineering-showcase/ARCHITECTURE.md">Explore the complete reference architecture</a>
 </div>
 </div>
 </section>
