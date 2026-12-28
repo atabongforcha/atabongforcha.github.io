@@ -116,6 +116,16 @@
 #project-index .index-source{margin:20px 0 0}
 @media(max-width:1050px){#project-index .index-controls{grid-template-columns:repeat(2,minmax(0,1fr))}#project-index .index-search{grid-column:1/-1}}
 @media(max-width:600px){#project-index .index-controls{grid-template-columns:1fr;padding:14px}#project-index .index-result{flex-direction:column;align-items:flex-start;gap:2px;padding:14px}#project-index .index-pagination{gap:8px}#project-index .index-pagination button{padding:10px 14px}}
+
+/* Header project search shortcut */
+.nav-search{flex:0 0 44px;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;color:#dce7ff;border:1px solid #91abd0;border-radius:10px;text-decoration:none;background:#ffffff0d}
+.nav-search:hover{background:#ffffff22;color:#74f0dc;border-color:#74f0dc}
+.nav-search-icon{width:17px;height:17px;border:2px solid currentColor;border-radius:50%;position:relative;transform:translate(-2px,-2px)}
+.nav-search-icon:after{content:'';position:absolute;right:-7px;bottom:-4px;width:8px;height:2px;background:currentColor;transform:rotate(45deg);border-radius:2px}
+@media(min-width:981px){.nav-row{gap:12px}.nav-links{flex:1;justify-content:flex-end;align-items:center;gap:6px 12px}}
+@media(max-width:980px){.nav-row>.brand{margin-right:auto;min-width:0}.nav-row>.mobile-nav-toggle{order:1}.nav-row>.nav-search{order:2}.nav-row>.nav-links{order:3}}
+@media(max-width:420px){.nav-row{gap:7px}.nav-row>.brand{flex:1;gap:7px}.nav-row>.brand .brand-name{font-size:1rem}.nav-row>.mobile-nav-toggle{min-width:72px;padding:8px}.nav-row>.brand .brand-name small{font-size:.58rem}}
+@media print{.nav-search{display:none!important}}
 </style>
 </head>
 <body>
@@ -136,6 +146,7 @@
 <a href="#training">Training &amp; Mentorship</a>
 <a href="#contact">Contact</a>
 </div>
+<a class="nav-search" href="#project-index" aria-label="Search projects" title="Search projects"><span class="nav-search-icon" aria-hidden="true"></span></a>
 </div>
 </nav>
 <header id="home" class="hero">
@@ -635,6 +646,9 @@
 </script>
 <script>
 (()=>{'use strict';const $=id=>document.getElementById(id);const list=$('index-list'),items=[...list.querySelectorAll('.index-result')],query=$('index-query'),type=$('index-type'),category=$('index-category'),status=$('index-status'),count=$('index-count'),pageLabel=$('index-page'),prev=$('index-prev'),next=$('index-next'),pagination=$('index-pagination'),empty=$('index-empty');let page=1;const size=10;const norm=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();function render(){const words=norm(query.value).split(/\s+/).filter(Boolean);const matches=items.filter(item=>words.every(w=>norm(item.dataset.search).includes(w))&&(!type.value||item.dataset.type===type.value)&&(!category.value||item.dataset.category===category.value)&&(!status.value||item.dataset.status===status.value));const total=matches.length,pages=Math.max(1,Math.ceil(total/size));page=Math.min(page,pages);const start=(page-1)*size,visible=new Set(matches.slice(start,start+size));items.forEach(item=>{item.hidden=!visible.has(item)});count.textContent=total?('Showing '+(start+1)+'–'+Math.min(start+size,total)+' of '+total+' matching projects'):'0 matching projects';empty.hidden=total!==0;pagination.hidden=total<=size;pageLabel.textContent='Page '+page+' of '+pages;prev.disabled=page<=1;next.disabled=page>=pages;}function update(){page=1;render()}query.addEventListener('input',update);[type,category,status].forEach(el=>el.addEventListener('change',update));$('index-reset').addEventListener('click',()=>{query.value=type.value=category.value=status.value='';update();query.focus()});prev.addEventListener('click',()=>{page--;render()});next.addEventListener('click',()=>{page++;render()});$('index-controls').hidden=false;count.hidden=false;render()})();
+</script>
+<script>
+(()=>{const link=document.querySelector('.nav-search'),field=document.getElementById('index-query'),toggle=document.querySelector('.mobile-nav-toggle');if(!link||!field)return;link.addEventListener('click',()=>{if(toggle&&toggle.getAttribute('aria-expanded')==='true')toggle.click();if(!field.closest('[hidden]'))field.focus({preventScroll:true});});})();
 </script>
 </body>
 </html>
