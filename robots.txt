@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://forchacybertech.com/sitemap.xml
