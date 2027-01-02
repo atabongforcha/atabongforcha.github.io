@@ -117,9 +117,13 @@
 @media(max-width:1050px){#project-index .index-controls{grid-template-columns:repeat(2,minmax(0,1fr))}#project-index .index-search{grid-column:1/-1}}
 @media(max-width:600px){#project-index .index-controls{grid-template-columns:1fr;padding:14px}#project-index .index-result{flex-direction:column;align-items:flex-start;gap:2px;padding:14px}#project-index .index-pagination{gap:8px}#project-index .index-pagination button{padding:10px 14px}}
 
-/* Header project search shortcut */
-.nav-search{flex:0 0 44px;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;color:#dce7ff;border:1px solid #91abd0;border-radius:10px;text-decoration:none;background:#ffffff0d}
-.nav-search:hover{background:#ffffff22;color:#74f0dc;border-color:#74f0dc}
+/* Header website search */
+.nav-search{position:relative;flex:0 1 220px;min-width:180px;display:flex;align-items:center;gap:4px;height:44px;margin:0;padding:0 5px 0 10px;color:#dce7ff;border:1px solid #91abd0;border-radius:10px;background:#ffffff0d}
+.nav-search:focus-within{border-color:#74f0dc;box-shadow:0 0 0 2px #74f0dc33}
+.nav-search input{flex:1;min-width:0;width:100%;padding:7px 2px;background:transparent;border:0;color:white;font:inherit;font-size:.92rem;outline:none;color-scheme:dark}.nav-search input::placeholder{color:#b6c8e4}
+.nav-search button{flex:none;display:grid;place-items:center;width:34px;height:34px;padding:0;border:0;border-radius:7px;background:transparent;color:#a0f8e5;cursor:pointer}.nav-search button:hover{background:#ffffff22}
+.nav-search-results{position:absolute;z-index:20;right:0;top:calc(100% + 8px);width:min(390px,calc(100vw - 32px));max-height:min(420px,60vh);overflow:auto;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px #0b153044;padding:10px;text-align:left}.nav-search-results p{margin:3px 8px 8px;color:var(--muted);font-size:.83rem}.nav-search-results ul{list-style:none;margin:0;padding:0}.nav-search-results a{display:block;padding:9px 10px;border-radius:7px;color:var(--ink);font-size:.91rem;font-weight:700;text-decoration:none;line-height:1.4}.nav-search-results a:hover,.nav-search-results a:focus-visible{background:#e7f9f5;color:#075e68}.nav-search-results small{display:block;font-size:.76rem;font-weight:500;color:var(--muted);margin-top:2px}
+@media(max-width:600px){.nav-row>.nav-search{flex:1 0 100%;width:100%;min-width:0}.nav-search-results{width:100%}}
 .nav-search-icon{width:17px;height:17px;border:2px solid currentColor;border-radius:50%;position:relative;transform:translate(-2px,-2px)}
 .nav-search-icon:after{content:'';position:absolute;right:-7px;bottom:-4px;width:8px;height:2px;background:currentColor;transform:rotate(45deg);border-radius:2px}
 @media(min-width:981px){.nav-row{gap:12px}.nav-links{flex:1;justify-content:flex-end;align-items:center;gap:6px 12px}}
@@ -151,7 +155,11 @@
 <a href="#resume">Resume</a>
 <a href="#contact">Contact</a>
 </div>
-<a class="nav-search" href="#project-index" aria-label="Search projects" title="Search projects"><span class="nav-search-icon" aria-hidden="true"></span></a>
+<form class="nav-search" role="search" aria-label="Website search">
+<input id="nav-query" type="search" placeholder="Search website…" aria-label="Search website" aria-controls="nav-search-results" autocomplete="off">
+<button type="submit" aria-label="Search"><span class="nav-search-icon" aria-hidden="true"></span></button>
+<div class="nav-search-results" id="nav-search-results" hidden><p id="nav-search-status" role="status" aria-live="polite"></p><ul id="nav-search-list"></ul></div>
+</form>
 </div>
 </nav>
 <header id="home" class="hero">
@@ -628,7 +636,37 @@
 (()=>{'use strict';const $=id=>document.getElementById(id);const list=$('index-list'),items=[...list.querySelectorAll('.index-result')],query=$('index-query'),type=$('index-type'),category=$('index-category'),status=$('index-status'),count=$('index-count'),pageLabel=$('index-page'),prev=$('index-prev'),next=$('index-next'),pagination=$('index-pagination'),empty=$('index-empty');let page=1;const size=10;const norm=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();function render(){const words=norm(query.value).split(/\s+/).filter(Boolean);const matches=items.filter(item=>words.every(w=>norm(item.dataset.search).includes(w))&&item.dataset.type===type.value&&(!category.value||item.dataset.category===category.value)&&(!status.value||item.dataset.status===status.value));const total=matches.length,pages=Math.max(1,Math.ceil(total/size));page=Math.min(page,pages);const start=(page-1)*size,visible=new Set(matches.slice(start,start+size));items.forEach(item=>{item.hidden=!visible.has(item)});count.textContent=total?('Showing '+(start+1)+'–'+Math.min(start+size,total)+' of '+total+' matching '+(type.value==='Lab roadmap'?'roadmap packages':'reference case studies')):'0 matching '+(type.value==='Lab roadmap'?'roadmap packages':'reference case studies');empty.hidden=total!==0;pagination.hidden=total<=size;pageLabel.textContent='Page '+page+' of '+pages;prev.disabled=page<=1;next.disabled=page>=pages;}function update(){page=1;render()}query.addEventListener('input',update);function setOptions(select,label,key){const values=[...new Set(items.filter(item=>item.dataset.type===type.value).map(item=>item.dataset[key]))].sort();select.replaceChildren();const add=(value,label)=>{const opt=document.createElement('option');opt.value=value;opt.textContent=label;select.append(opt)};add('',label);values.forEach(value=>add(value,value))}function setCollection(){setOptions(category,'All domains','category');setOptions(status,'All statuses','status');update()}type.addEventListener('change',setCollection);[category,status].forEach(el=>el.addEventListener('change',update));$('index-reset').addEventListener('click',()=>{query.value='';type.value='Lab roadmap';setCollection();query.focus()});prev.addEventListener('click',()=>{page--;render()});next.addEventListener('click',()=>{page++;render()});$('index-controls').hidden=false;count.hidden=false;setCollection()})();
 </script>
 <script>
-(()=>{const link=document.querySelector('.nav-search'),field=document.getElementById('index-query'),toggle=document.querySelector('.mobile-nav-toggle');if(!link||!field)return;link.addEventListener('click',event=>{if(field.closest('[hidden]'))return;event.preventDefault();if(toggle&&toggle.getAttribute('aria-expanded')==='true')toggle.click();if(location.hash!=='#project-index')history.pushState(null,'','#project-index');document.getElementById('project-index').scrollIntoView({block:'start'});field.focus({preventScroll:true});});})();
+(()=>{
+  const form=document.querySelector('.nav-search'),query=document.getElementById('nav-query'),panel=document.getElementById('nav-search-results'),status=document.getElementById('nav-search-status'),list=document.getElementById('nav-search-list');
+  if(!form||!query||!panel||!status||!list)return;
+  const norm=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+  const records=[];
+  document.querySelectorAll('header[id],main section[id]').forEach(section=>{
+    const heading=section.querySelector('h1,h2');if(!heading)return;
+    const title=heading.textContent.trim(),navLink=[...document.querySelectorAll('.nav-links a')].find(a=>a.getAttribute('href')==='#'+section.id);
+    const body=section.id==='project-index'?title:section.textContent;
+    records.push({title,meta:'Website section',href:'#'+section.id,keywords:norm(title+' '+(navLink?navLink.textContent:'')+' '+body)});
+  });
+  document.querySelectorAll('#index-list .index-result').forEach(item=>{
+    const heading=item.querySelector('h3'),link=item.querySelector('a[href]'),meta=item.querySelector('.index-meta');if(!heading||!link)return;
+    records.push({title:heading.textContent.trim(),meta:meta?meta.textContent.trim():'CyberLab project',href:link.getAttribute('href'),keywords:norm((item.dataset.search||'')+' '+item.textContent)});
+  });
+  function close(){panel.hidden=true;}
+  function render(){
+    const words=norm(query.value).split(/\s+/).filter(Boolean);list.replaceChildren();
+    if(!words.length){status.textContent='';close();return;}
+    const matches=records.filter(r=>words.every(w=>r.keywords.includes(w))).sort((a,b)=>words.filter(w=>norm(b.title+' '+b.meta).includes(w)).length-words.filter(w=>norm(a.title+' '+a.meta).includes(w)).length);
+    status.textContent=matches.length?matches.length+(matches.length===1?' result':' results'):'No matching results. Try another keyword.';
+    for(const result of matches){const li=document.createElement('li'),a=document.createElement('a'),small=document.createElement('small');a.href=result.href;a.textContent=result.title;small.textContent=result.meta;a.append(small);li.append(a);list.append(li);}
+    panel.hidden=false;
+  }
+  query.addEventListener('input',render);query.addEventListener('focus',render);
+  form.addEventListener('submit',event=>{event.preventDefault();render();const first=list.querySelector('a');if(first)first.focus();else query.focus();});
+  form.addEventListener('keydown',event=>{if(event.key==='Escape'){event.preventDefault();close();query.focus();close();}else if(event.key==='ArrowDown'&&event.target===query&&!panel.hidden){const first=list.querySelector('a');if(first){event.preventDefault();first.focus();}}});
+  list.addEventListener('click',event=>{if(event.target.closest('a'))close();});
+  document.addEventListener('click',event=>{if(!form.contains(event.target))close();});
+  form.addEventListener('focusout',event=>{if(event.relatedTarget&&!form.contains(event.relatedTarget))close();});
+})();
 </script>
 </body>
 </html>
